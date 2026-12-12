@@ -1,0 +1,9 @@
+# Files the notebooks write when they run
+predictions_*.csv
+metrics_with_reg.pkl
+run_output/
+
+# Local environment
+.venv/
+.ipynb_checkpoints/
+__pycache__/

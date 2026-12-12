@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  notebook:
+    name: Run notebook (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Import check
+        run: python -c "import prophet, kagglehub, sklearn, seaborn; print('imports ok')"
+
+      - name: Run Prophet_on_Adobe_Stock_Dataset.ipynb end to end
+        run: >
+          jupyter nbconvert --to notebook --execute Prophet_on_Adobe_Stock_Dataset.ipynb
+          --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=1200
