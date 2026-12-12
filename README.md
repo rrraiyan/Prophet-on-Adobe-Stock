@@ -49,7 +49,7 @@ A full re-run on Python 3.12 with the pinned versions (Windows, CPU) reproduced 
 
 ## Quickstart
 
-You need Python 3.12 and Git. The notebook was last run with the versions pinned in `requirements.txt`.
+You need Python 3.12 and Git. The committed outputs come from an earlier setup; `requirements.txt` pins the versions used for the re-run described above.
 
 Windows (PowerShell):
 
