@@ -23,7 +23,7 @@ Validation, 2014 to 2018, 60-day horizon:
 |---|---|---|---|---|
 | Model 1 (no regressors) | 10.95 | 13.52 | 6.30% | 0.935 |
 | Model 2 (regressors, one day ahead) | 3.53 | 4.74 | 1.50% | 0.829 |
-| Model 3 (regressors, recursive) | 8.52 | 9.87 | 3.75% | -1.718 |
+| Model 3 (regressors, recursive) | 19.63 | 22.65 | 8.57% | -2.514 |
 | Persistence | 3.49 | 4.71 | 1.48% | 0.832 |
 
 Model 1 and Model 2 are scored over all validation predictions together; Model 3 and persistence are averages over the validation folds.
@@ -81,7 +81,7 @@ No API keys are needed. To run the whole notebook from the command line instead 
 jupyter nbconvert --to notebook --execute Prophet_on_Adobe_Stock_Dataset.ipynb --output-dir run_output
 ```
 
-The main notebook ran end to end in about 90 seconds on a 16-core Windows PC.
+The main notebook runs end to end in a few minutes on a 16-core Windows PC.
 
 ## Files
 
