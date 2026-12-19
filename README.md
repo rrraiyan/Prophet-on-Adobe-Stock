@@ -2,7 +2,7 @@
 
 A Jupyter notebook that forecasts Adobe's daily adjusted close price with Prophet and checks each model against a persistence baseline (tomorrow's price = today's price).
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/rrraiyan/Prophet-on-Adobe-Stock/actions/workflows/ci.yml/badge.svg)](https://github.com/rrraiyan/Prophet-on-Adobe-Stock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## What it does
 
