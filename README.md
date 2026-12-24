@@ -6,7 +6,7 @@ A Jupyter notebook that forecasts Adobe's daily adjusted close price with Prophe
 
 ## What it does
 
-- Data: ADBE daily prices from the Kaggle dataset [paultimothymooney/stock-market-data](https://www.kaggle.com/datasets/paultimothymooney/stock-market-data). The notebook downloads only `ADBE.csv` (about 0.9 MB); no Kaggle account is needed.
+- Data: ADBE daily prices from the Kaggle dataset [paultimothymooney/stock-market-data](https://www.kaggle.com/datasets/paultimothymooney/stock-market-data). The notebook downloads only `ADBE.csv` (about 0.9 MB) from a pinned dataset version (74); no Kaggle account is needed.
 - Training and validation use 2014 to 2018 (first 80% to start, then 60-day forecast windows). The test set is 2019.
 - Model 1: Prophet on log prices with US holidays and an added quarterly seasonality.
 - Model 2: Model 1 plus regressors (1- and 7-day lags, 30-day moving average, 30-day volatility, trend strength), forecasting one day ahead with the actual previous-day values.
@@ -45,7 +45,7 @@ What the numbers say:
 - When the regressors come from the model's own forecasts (Model 3), R² turns negative: worse than predicting the average.
 - Model 1, forecasting from training data alone, has 30% to 76% lower RMSE than a static persistence forecast at every test horizon from 7 to 252 days.
 
-A full re-run on Python 3.12 with the pinned versions (Windows, CPU) reproduced these results closely: persistence numbers were identical, Model 1's validation RMSE was 13.95 (committed 13.52), its 2019 test RMSEs were within 7% of the committed ones (lower at five of the seven horizons; four are shown above), and Model 2's RMSE over 2019 was 4.139 (committed 4.140). Interval coverage moved more, for example Model 2's 2019 coverage was 8.4% against 17.5%.
+Two full re-runs on Python 3.12 with the pinned versions (Windows and Linux, CPU) reproduced these results closely: persistence numbers were identical, Model 1's validation RMSE was 13.95 and 14.17 (committed 13.52), its 2019 test RMSEs were within 7% of the committed ones (four horizons are shown above), and Model 2's RMSE over 2019 was 4.139 and 4.147 (committed 4.140). Interval coverage moved more: Model 2's 2019 coverage was 8.4% on Windows and 12.7% to 13.5% across Linux runs, against 17.5% committed.
 
 ## Quickstart
 
@@ -61,6 +61,8 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 jupyter notebook Prophet_on_Adobe_Stock_Dataset.ipynb
 ```
+
+`py` is the Python launcher that comes with the [python.org installer](https://www.python.org/downloads/windows/). If PowerShell says `py` is not recognized, install Python 3.12 from there, or replace `py -3.12` with the full path to your Python 3.12 `python.exe`.
 
 If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
 
@@ -81,7 +83,7 @@ No API keys are needed. To run the whole notebook from the command line instead 
 jupyter nbconvert --to notebook --execute Prophet_on_Adobe_Stock_Dataset.ipynb --output-dir run_output
 ```
 
-The main notebook runs end to end in a few minutes on a 16-core Windows PC.
+The main notebook ran end to end in a few minutes on a 16-core Windows PC, about 10 minutes on a 12-thread Windows PC and about 1.5 to 2 minutes on a 4-core Linux machine.
 
 ## Files
 
